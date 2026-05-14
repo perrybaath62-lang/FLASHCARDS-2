@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSC — Modern History & Polity Flashcards</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d0d18;--surf:#13131f;--card:#1a1a2c;--card2:#1f1f35;
+  --acc:#c8a24a;--acc2:#7a6128;--txt:#e2ddd2;--dim:#7a7468;--mid:#a09880;
+  --cor:#256b44;--cor2:#0a2218;--cor3:#3dba7e;
+  --inc:#8b2828;--inc2:#250a0a;--inc3:#f07070;
+  --bdr:#222238;--bdr2:#2e2e50;
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;display:flex;flex-direction:column}
+header{background:var(--surf);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:52px;flex-shrink:0;gap:12px}
+.h-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--acc);white-space:nowrap}
+.h-stats{display:flex;align-items:center;gap:16px;font-size:0.8rem;color:var(--mid);flex-wrap:wrap}
+.h-stat span{color:var(--txt);font-weight:600}
+.h-stat.c span{color:var(--cor3)}
+.h-stat.i span{color:var(--inc3)}
+.btn-rst{padding:4px 12px;border-radius:20px;border:1px solid var(--inc);background:none;color:var(--inc3);font-family:'DM Sans',sans-serif;font-size:0.75rem;cursor:pointer;transition:.2s}
+.btn-rst:hover{background:var(--inc);color:#fff}
+#layout{display:flex;flex:1;overflow:hidden}
+#sb{width:240px;flex-shrink:0;background:var(--surf);border-right:1px solid var(--bdr);overflow-y:auto;display:flex;flex-direction:column}
+.sb-hd{font-size:0.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);padding:14px 14px 6px;flex-shrink:0}
+.tb{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 14px;background:none;border:none;border-left:2px solid transparent;color:var(--mid);font-family:'DM Sans',sans-serif;font-size:0.75rem;cursor:pointer;text-align:left;transition:.15s;line-height:1.3}
+.tb:hover{background:rgba(200,162,74,.06);color:var(--txt)}
+.tb.act{background:rgba(200,162,74,.1);color:var(--acc);border-left-color:var(--acc)}
+.tb.done .tp{color:var(--cor3)}
+.tp{font-size:.68rem;font-weight:600;color:var(--dim);white-space:nowrap;margin-left:6px;flex-shrink:0}
+#main{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 20px 12px;overflow:hidden;gap:12px}
+.mbar{display:flex;align-items:center;gap:8px;width:100%;max-width:760px;flex-shrink:0}
+.mb{padding:6px 16px;border-radius:20px;border:1px solid var(--bdr2);background:var(--surf);color:var(--mid);font-family:'DM Sans',sans-serif;font-size:.8rem;cursor:pointer;transition:.2s}
+.mb:hover{border-color:var(--acc2);color:var(--txt)}
+.mb.act{background:var(--acc);color:#000;border-color:var(--acc);font-weight:600}
+.mb.inc-mb{border-color:var(--inc);color:var(--inc3)}
+.mb.inc-mb:hover,.mb.inc-mb.act{background:var(--inc);color:#fff;border-color:var(--inc)}
+.cpos{margin-left:auto;font-size:.8rem;color:var(--dim)}
+.cwrap{width:100%;max-width:760px;perspective:1400px;flex-shrink:0}
+.ci{position:relative;width:100%;min-height:380px;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.ci.fl{transform:rotateY(180deg);cursor:default}
+.cf{position:absolute;inset:0;min-height:380px;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--bdr);display:flex;flex-direction:column;overflow:hidden}
+.cf-front{background:var(--card);align-items:center;justify-content:center;padding:36px 40px}
+.cf-back{background:var(--card2);transform:rotateY(180deg);padding:28px 36px}
+.flbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:var(--acc2);margin-bottom:18px}
+.fq{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.65;text-align:center;color:var(--txt)}
+.fhint{margin-top:22px;font-size:.72rem;color:var(--dim);display:flex;align-items:center;gap:5px}
+.fbadge{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.fbadge.c{background:var(--cor2);color:var(--cor3);border:1px solid var(--cor)}
+.fbadge.i{background:var(--inc2);color:var(--inc3);border:1px solid var(--inc)}
+.blbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:var(--acc);margin-bottom:14px;flex-shrink:0}
+.fa{font-size:1rem;line-height:1.75;color:var(--txt);flex:1;overflow-y:auto;padding-right:4px}
+.fa .ai{display:block;padding:4px 0 4px 12px;border-left:2px solid var(--acc2);margin-bottom:5px}
+.fa .ai:last-of-type{margin-bottom:0}
+.arow{display:flex;gap:10px;margin-top:18px;flex-shrink:0}
+.bc,.bi{flex:1;padding:12px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:.2s;border-width:2px;border-style:solid}
+.bc{border-color:var(--cor);background:var(--cor2);color:var(--cor3)}
+.bc:hover{background:var(--cor);color:#fff}
+.bi{border-color:var(--inc);background:var(--inc2);color:var(--inc3)}
+.bi:hover{background:var(--inc);color:#fff}
+.nav{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;flex-shrink:0}
+.na{width:40px;height:40px;border-radius:50%;border:1px solid var(--bdr2);background:var(--surf);color:var(--mid);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
+.na:hover:not(:disabled){border-color:var(--acc2);color:var(--txt)}
+.na:disabled{opacity:.3;cursor:not-allowed}
+.pbar{flex:1;height:3px;background:var(--bdr);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .3s}
+.khint{font-size:.68rem;color:var(--dim);text-align:center;flex-shrink:0}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:2px}
+@media(max-width:700px){#sb{width:180px}.fq{font-size:1rem}.cf-front,.cf-back{padding:22px 20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-title">UPSC — Modern History &amp; Polity Flashcards</div>
+  <div class="h-stats">
+    <span class="h-stat">Total&nbsp;<span id="gs-t">—</span></span>
+    <span class="h-stat c">✓&nbsp;<span id="gs-c">0</span></span>
+    <span class="h-stat i">✗&nbsp;<span id="gs-i">0</span></span>
+    <button class="btn-rst" onclick="resetAll()">↺ Reset All</button>
+  </div>
+</header>
+<div id="layout">
+  <nav id="sb"></nav>
+  <main id="main">
+    <div class="mbar">
+      <button class="mb act" id="mb-all" onclick="setMode('all')">All Cards</button>
+      <button class="mb inc-mb" id="mb-inc" onclick="setMode('incorrect')">✗ Revise Incorrect</button>
+      <span class="cpos" id="cpos">—</span>
+    </div>
+    <div class="cwrap">
+      <div class="ci" id="ci" onclick="handleClick(event)">
+        <div class="cf cf-front" id="cf-front">
+          <div class="flbl">Question</div>
+          <div class="fq" id="fq"></div>
+          <div class="fhint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 10l5 5 5-5"/></svg>Click to reveal answer</div>
+          <div class="fbadge" id="fbadge" style="display:none"></div>
+        </div>
+        <div class="cf cf-back" id="cf-back">
+          <div class="blbl">Answer</div>
+          <div class="fa" id="fa"></div>
+          <div class="arow">
+            <button class="bi" onclick="mark('incorrect')">✗ Incorrect</button>
+            <button class="bc" onclick="mark('correct')">✓ Correct</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="na" id="na-p" onclick="go(-1)">←</button>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <button class="na" id="na-n" onclick="go(1)">→</button>
+    </div>
+    <div class="khint">Space / Enter: flip &nbsp;·&nbsp; ← →: navigate &nbsp;·&nbsp; C: correct &nbsp;·&nbsp; X: incorrect</div>
+  </main>
+</div>
+<script>
+const T=[
+/* ── 1. MODERN HISTORY — EVENTS, ACTS & POLICIES ──────────────── */
+{t:'MODERN HISTORY — EVENTS, ACTS & POLICIES',c:[
+{q:'What is the origin of the name "Jallianwala Bagh"?',a:'Founded in 1812 by Sardar Himmat Singh Bains (Himmat Singh Jallewalia) as a garden/samadhi. Named after "Jallah" from his estate in Ludhiana.'},
+{q:'What was the estate name linked to the origin of Jallianwala Bagh?',a:'Jallah Jagir in Ludhiana.'},
+{q:'What are the two key dates associated with the start of the Rowlatt Satyagraha (1919)?',a:'<span class="ai">April 6: Gandhi called for a nationwide hartal.</span><span class="ai">April 7: Gandhi published the article "Satyagrahi" outlining non-violent resistance.</span>'},
+{q:'What was the Indian Universities Act, 1904?',a:'Based on the Raleigh Commission (1902); it tightened government control and transformed universities from examining bodies into TEACHING institutions.'},
+{q:'What was the Punjab Land Alienation Act, 1900?',a:'Lord Curzon\'s reform to prevent the transfer of agricultural land from farmers to non-agriculturist moneylenders (protecting peasants from debt).'},
+{q:'What was the Co-operative Credit Societies Act, 1904?',a:'Another of Lord Curzon\'s reforms designed to protect peasants from moneylenders.'},
+{q:'What was Wood\'s Despatch of 1854?',a:'The "Magna Carta of Indian education." It established education departments, promoted vernacular/English, grants-in-aid, and women\'s education.'},
+{q:'What did the Calcutta Corporation Act of 1899 do?',a:'It REDUCED elected Indian members in the Municipal Corporation and added more nominated British officials.'},
+{q:'What was the primary purpose of the 1877 Delhi Durbar (Lord Lytton)?',a:'To proclaim Queen Victoria as Empress of India.'},
+{q:'What extra details are associated with the 1877 Delhi Durbar?',a:'It also created the Privy Council and decided gun salutes.'},
+{q:'What was the 1903 Delhi Durbar?',a:'Held under Lord Curzon; it marked the succession of King Edward VII.'},
+{q:'What was the significance of the Delhi Durbar of 1911?',a:'Organized by Lord Hardinge to mark the succession of George V; it announced the annulment of the Partition of Bengal to it was meant to curb revolutionary terrorism.'},
+{q:'What extra detail is associated with the 1911 Delhi Durbar?',a:'It was also meant to curb revolutionary terrorism.'},
+{q:'What did the Welby Commission (1895) investigate?',a:'Wasteful spending in India (specifically military and civil expenditure administration).'},
+{q:'What was the Seva Sadan (1908)?',a:'Founded in Bombay by Behramji M. Malabari and Diwan Dayaram Gidumal to campaign against child marriage and for widow remarriage.'},
+{q:'What were the Carnatic Wars (1740–1763)?',a:'Three wars between the British and French East India Companies in South India.'},
+{q:'What extra details are associated with the Carnatic Wars?',a:'The First War followed the War of Austrian Succession and ended with the Treaty of Aix-la-Chapelle; the Second was linked to succession disputes in Hyderabad and Carnatic; the Third was part of the Seven Years\' War.'},
+{q:'Which battle during the Third Carnatic War ended French military power in India?',a:'The Battle of Wandiwash (1760).'},
+{q:'What did the Treaty of Tordesillas (1494) do?',a:'Divided the non-Christian world between Portugal and Spain, paving the way for Portuguese entry into Indian Ocean trade.'},
+{q:'Name 5 key crops brought to India by the Portuguese.',a:'Tobacco, chilies, potatoes, tomatoes, corn, cashews, groundnuts, pineapple, papaya, guava. (Note: They did NOT bring Tea or Coffee).'},
+{q:'What non-agricultural items/practices did the Portuguese bring to India?',a:'The Printing Press (1556, Goa), plant grafting, Catholicism, and Baroque architecture.'},
+{q:'Which act gave the role of Commander-in-Chief to the Governor-General?',a:'The Act of 1786 (Charter Act 1786).'},
+{q:'The Act of 1786 gave the Governor-General power to override his Executive Council specifically for which individual?',a:'Lord Cornwallis.'},
+{q:'Which act renewed the East India Company\'s commercial privileges for 20 years?',a:'The Charter Act of 1793.'},
+{q:'Which act extended the Governor-General\'s overriding veto power to all future Governor-Generals and Governors of Madras and Bombay?',a:'The Charter Act of 1793.'},
+{q:'Under the Charter Act of 1793, how were the salaries of the Board of Control members paid?',a:'From Indian revenues, not the British exchequer.'},
+{q:'Per the Charter Act of 1793, was the Commander-in-Chief automatically a member of the Governor-General\'s Executive Council?',a:'No, unless specifically appointed.'},
+{q:'In what year was the Railway Board established?',a:'1905.'},
+{q:'What was the Poona Pact (1932)?',a:'It abolished separate electorates for Depressed Classes (from the Communal Award) and introduced joint electorates with reserved seats (147/148 in provincial councils).'},
+{q:'In the Poona Pact, how did the two-tier election process work?',a:'Primary: Depressed Classes elect a panel of 4 candidates. → Secondary: The full electorate chooses one from those 4.'},
+{q:'What extra details are associated with the Poona Pact (1932)?',a:'It gave 147/148 seats in provincial councils, 18% in the Central Legislature, and had a 10-year sunset clause.'},
+{q:'What constituted the "Home Charges" (Drain of Wealth)?',a:'Pensions to British officers, India\'s debt interest, India Office costs, store purchases, EIC dividends, railway interest (5%), and imperial war costs. (Payments for exported Indian goods were NOT valid Home Charges).'},
+{q:'What extra detail is associated with Home Charges?',a:'Private remittances by British personnel were included; payments for Indian goods exported were not.'},
+{q:'At which INC session was the Drain of Wealth theory officially accepted?',a:'The Calcutta Session of 1896 (the same session where Vande Mataram was first sung).'},
+{q:'What were the key recommendations of the Sapru Committee (1945)?',a:'Rejected partition, proposed a federal structure, joint electorates, equal Hindu-Muslim representation, and a blueprint for Justiciable (Part III) and Non-Justiciable (Part IV/DPSPs) rights.'},
+{q:'What was the Constitution of India Bill, 1895 (Swaraj Bill)?',a:'India\'s first constitutional draft (inspired by Tilak). It famously included Universal Adult Franchise.'},
+{q:'What were the key provisions of the Constitution of India Bill, 1895 (Swaraj Bill) beyond universal adult franchise?',a:'Freedom of speech, equality before law, inviolability of home, right to property, and right to petition.'},
+{q:'According to Dr. B.R. Ambedkar, Directive Principles are another name for what feature of the Government of India Act 1935?',a:'The Instrument of Instructions.'},
+{q:'Under the GoI Act 1935, to whom were the Instrument of Instructions issued?',a:'The Governor-General and the Governors.'},
+{q:'According to Dr. Ambedkar, what is the only difference between DPSPs and the 1935 Instrument of Instructions?',a:'DPSPs are instructions issued to the legislature and the executive.'},
+]},
+/* ── 2. MODERN HISTORY — ORGANIZATIONS, PACTS & MOVEMENTS ─────── */
+{t:'MODERN HISTORY — ORGANIZATIONS, PACTS & MOVEMENTS',c:[
+{q:'Who established the Anushilan Samiti (1902) in Calcutta?',a:'Satish Chandra Bose and Barrister Pramathanath Mitra.'},
+{q:'Which two newspapers are associated with the Anushilan Samiti?',a:'Jugantar and Bande Mataram. (Trap: Sandhya was by Brahmabandhab Upadhyay).'},
+{q:'Who established the Bombay Association (1852)?',a:'Jagannath Shankarshet (NOT Pherozeshah Mehta).'},
+{q:'What additional detail is associated with the Bombay Association (1852)?',a:'It was later revived in 1867 by Naoroji Furdoonji.'},
+{q:'What were Bhagini Mandals, and in which two primary regions did they emerge?',a:'Women\'s socio-cultural "Sisterhood Circles"; they emerged mainly in Maharashtra and Gujarat.'},
+{q:'What were the four core functions of the Bhagini Mandals?',a:'Creating a public sphere for women, education/vocational training, social reform, and political mobilization.'},
+{q:'Who were the three key historical figures associated with the Bhagini Mandals?',a:'Kashibai Kanitkar, Anandibai Joshi, and Ramabai Ranade.'},
+{q:'Which prominent leader used Bhagini Mandals for Dalit women\'s mobilization?',a:'B.R. Ambedkar.'},
+{q:'Name the seven journals used to disseminate ideas during the Young Bengal Movement.',a:'Parthenon, Hesperus, Jnanavesan, Enquirer, Hindu Pioneer, Quill, and Bengal Spectator.'},
+{q:'Which political organization established the INA Defence Committee in 1945?',a:'The Indian National Congress.'},
+{q:'Name the five key defense lawyers on the INA Defence team for the Red Fort trials.',a:'Bhulabhai Desai, Tej Bahadur Sapru, Kailash Nath Katju, Jawaharlal Nehru, and Asaf Ali.'},
+{q:'Who initiated the Bengal Pact (Bombay Pact) in 1923?',a:'C.R. Das.'},
+{q:'What two specific areas did the Bengal Pact ensure proportional representation in?',a:'Legislative bodies and government jobs.'},
+{q:'At which INC session was C.R. Das the President just prior to forming the Swaraj Party in 1923?',a:'The Gaya session (1922).'},
+{q:'What was the core strategy of the Swaraj Party?',a:'To achieve swaraj by creating legislative deadlocks from within.'},
+{q:'Who were the four key leaders of the Swaraj Party?',a:'Motilal Nehru, C.R. Das, Subhas Chandra Bose, and Huseyn Shaheed Suhrawardy.'},
+{q:'When was the Mohammedan Anglo-Oriental (MAO) College founded, and by whom?',a:'1875, by Sir Syed Ahmed Khan.'},
+{q:'Was the MAO College founded before or after the Vernacular Press Act?',a:'Before.'},
+{q:'Name the two organizations formed by Dadabhai Naoroji in London.',a:'London Indian Society (1865) and East India Association (1866).'},
+{q:'What other association was Dadabhai Naoroji vice president of?',a:'The Bombay Presidency Association.'},
+{q:'When was the Brahmo Samaj founded?',a:'1828.'},
+]},
+/* ── 3. MODERN HISTORY — PERSONALITIES & INC SESSIONS ─────────── */
+{t:'MODERN HISTORY — PERSONALITIES & INC SESSIONS',c:[
+{q:'Who gave Ram Mohan Roy the title of \'Raja\'?',a:'Mughal Emperor Akbar II.'},
+{q:'What was the first society founded by Raja Ram Mohan Roy?',a:'Atmiya Sabha (NOT the Brahmo Samaj, which was founded later in 1828).'},
+{q:'Which INC session did Sardar Vallabhbhai Patel preside over?',a:'He presided over only ONE session: the 1931 session at Karachi (which adopted the resolution on Fundamental Rights and Economic Policy).'},
+{q:'Who was the first Indian woman to preside over an INC session?',a:'Sarojini Naidu (Kanpur Session, 1925).'},
+{q:'Who was the first woman overall to preside over the INC?',a:'Annie Besant.'},
+{q:'At which INC session was the All India Youth Congress established?',a:'The 1928 Calcutta Session.'},
+{q:'Which INC session did Bipin Chandra Pal preside over?',a:'The 1918 session at Bombay.'},
+{q:'Who were the members of the "Lal-Bal-Pal" trio of the radical nationalist wing?',a:'Lala Lajpat Rai, Bal Gangadhar Tilak, and Bipin Chandra Pal.'},
+{q:'Who were the strict INC negotiators for the Cripps Mission (1942)?',a:'Maulana Azad (Congress President) and Jawaharlal Nehru.'},
+{q:'Who were the INC negotiators for the Cabinet Mission Plan (1946)?',a:'Maulana Azad, Jawaharlal Nehru, and Sardar Vallabhbhai Patel.'},
+{q:'What is Sagara Pran Talmalala (1909)?',a:'A Marathi poem written by V.D. Savarkar in England, expressing longing for India.'},
+{q:'Who wrote Essays on Indian Economics (1896)?',a:'Mahadev Govind Ranade.'},
+{q:'Who wrote The Poverty Problem in India (1895)?',a:'Prafulla Chandra Ray.'},
+{q:'Who wrote Economic History of India (1902)?',a:'Romesh Chunder Dutt.'},
+{q:'Who wrote Some Economic Aspects of British Rule in India (1903)?',a:'Subrahmanya Iyer.'},
+{q:'Who won the Sahitya Akademi Award 2024 for which Punjabi poetry collection?',a:'Paul Kaur for "Sun Gunvanta Sun Budhivanta: Itihaasnama Punjab."'},
+]},
+/* ── 4. NATIONAL SYMBOLS & VANDE MATARAM ──────────────────────── */
+{t:'NATIONAL SYMBOLS & VANDE MATARAM',c:[
+{q:'When was India\'s National Flag officially adopted?',a:'July 22, 1947.'},
+{q:'When was the first draft of the Constitution published?',a:'February 1948.'},
+{q:'When was the first draft of the Constitution published, and when was the Drafting Committee set up?',a:'The first draft was published in February 1948; the Drafting Committee was set up in August 1947.'},
+{q:'When was the Constitution of India officially adopted/enacted?',a:'November 26, 1949.'},
+{q:'When did the Constitution of India come into force?',a:'January 26, 1950.'},
+{q:'When was the National Anthem (Jana Gana Mana) officially adopted?',a:'January 24, 1950.'},
+{q:'When and where was Jana Gana Mana first publicly sung?',a:'December 27, 1911, at the Calcutta session of INC (President: Bishan Narayan Dar).'},
+{q:'Who performed Jana Gana Mana when it was first publicly sung in 1911?',a:'Sarala Devi Chowdhurani and school students.'},
+{q:'When was the National Song (Vande Mataram) officially adopted?',a:'January 24, 1950.'},
+{q:'Who composed the song Vande Mataram and what language was it written in?',a:'Bankim Chandra Chatterjee; written in a mixture of Sanskrit and Bengali.'},
+{q:'Where was Vande Mataram first published (1875) and in what novel was it later incorporated (1882)?',a:'Published in the journal Bangadarshan (NOVEMBER 7, 1975); incorporated into the novel Anandamath.'},
+{q:'When was Vande Mataram first published exactly?',a:'November 7, 1875 in Bangadarshan.'},
+{q:'What is the historical setting of the novel Anandamath?',a:'The Sanyasi Rebellion and the Bengal Famine of 1770.'},
+{q:'Who first sang Vande Mataram at an official event, and what was the occasion?',a:'Rabindranath Tagore at the 1896 Calcutta Congress Session (President: Rahimtulla M. Sayani).'},
+{q:'Who provided the most famous English translation of Vande Mataram?',a:'Sri Aurobindo Ghosh.'},
+{q:'Who founded the Bande Mataram weekly newspaper (1906), and who was its editor?',a:'Founded by Bipin Chandra Pal; edited by Sri Aurobindo.'},
+{q:'Who displayed an early Indian flag featuring "Vande Mataram" at the 1907 Stuttgart International Socialist Conference?',a:'Madam Bhikaji Cama.'},
+{q:'Why did the 1937 Congress committee (Nehru, Bose, Azad) adopt only the first two stanzas of Vande Mataram as the National Song?',a:'To ensure inclusivity; later stanzas equated the motherland with specific Hindu goddesses (Durga/Lakshmi), which were dropped to remain secular.'},
+{q:'When was Vande Mataram first used as a political slogan?',a:'August 7, 1906.'},
+]},
+/* ── 5. WOMEN OF THE CONSTITUENT ASSEMBLY ─────────────────────── */
+{t:'WOMEN OF THE CONSTITUENT ASSEMBLY',c:[
+{q:'Who was the first Dalit woman graduate and first Dalit woman in the Constituent Assembly?',a:'Dakshayani Velayudhan.'},
+{q:'Who formally handed over the first National Flag on August 15, 1947?',a:'Hansa Jivraj Mehta.'},
+{q:'Who sang Vande Mataram in the Assembly and later became the first woman Chief Minister of UP?',a:'Sucheta Kriplani.'},
+{q:'Who was the first woman President of the UN General Assembly?',a:'Vijayalakshmi Pandit.'},
+{q:'Who founded AIIMS and served as India\'s first Health Minister?',a:'Rajkumari Amrit Kaur.'},
+{q:'Who was the first woman Governor in India (UP)?',a:'Sarojini Naidu.'},
+{q:'Who was the only Muslim woman in the Constituent Assembly?',a:'Begum Aizaz Rasul.'},
+{q:'Who was the only elected woman from Bengal (who later quit the CA over Partition)?',a:'Leela Roy.'},
+{q:'Who was the most active debater among the women in the Constituent Assembly?',a:'Durgabai Deshmukh.'},
+{q:'Did Usha Mehta (who ran the Secret Congress Radio in 1942) serve in the Constituent Assembly?',a:'No, she was never a member.'},
+{q:'Which additional women members of the Constituent Assembly were not already listed earlier?',a:'Ammu Swaminathan, Annie Mascarene, Renuka Ray, Purnima Banerjee, Kamla Chaudhry, and Malati Choudhury.'},
+]},
+/* ── 6. CONSTITUTIONAL SOURCES & BORROWINGS ───────────────────── */
+{t:'CONSTITUTIONAL SOURCES & BORROWINGS',c:[
+{q:'What did Ireland contribute to the Indian Constitution?',a:'Nominated Rajya Sabha members (12), DPSPs, Method of Election of the President.'},
+{q:'What did Australia contribute to the Indian Constitution?',a:'Concurrent List, Freedom of trade/commerce/intercourse, Joint sitting of both Houses.'},
+{q:'What did Canada contribute to the Indian Constitution?',a:'Federation with strong Centre, Residuary powers to Centre, Appointment of state governors by Centre, Advisory jurisdiction of Supreme Court.'},
+{q:'What did South Africa contribute to the Indian Constitution?',a:'Amendment procedure, Indirect election to Rajya Sabha (PR + STV).'},
+{q:'Which country\'s constitution inspired the Directive Principles of State Policy (DPSPs)?',a:'Ireland.'},
+{q:'Which country\'s constitution inspired the method of election of the President of India?',a:'Ireland.'},
+{q:'Which country\'s constitution inspired the nomination of 12 members to the Rajya Sabha?',a:'Ireland.'},
+{q:'Which country\'s constitution inspired the Concurrent List?',a:'Australia.'},
+{q:'Which country\'s constitution inspired the Joint Sitting of both Houses of Parliament?',a:'Australia.'},
+{q:'Which country\'s constitution inspired the freedom of trade, commerce and intercourse?',a:'Australia.'},
+{q:'Which country\'s constitution inspired India\'s Constitutional Amendment Procedure?',a:'South Africa.'},
+{q:'Which country\'s constitution inspired the indirect election of Rajya Sabha members (PR + STV)?',a:'South Africa.'},
+{q:'Which country\'s constitution inspired "Procedure Established by Law" in Article 21?',a:'Japan.'},
+{q:'Which country\'s constitution inspired the Fundamental Rights in India?',a:'United States of America (USA).'},
+{q:'Which country\'s constitution inspired Judicial Review in India?',a:'United States of America (USA).'},
+{q:'Which country\'s constitution inspired the Independence of the Judiciary?',a:'United States of America (USA).'},
+{q:'Which country\'s constitution inspired the Impeachment of the President in India?',a:'United States of America (USA).'},
+{q:'Which country\'s constitution inspired the post of Vice President in India?',a:'United States of America (USA).'},
+{q:'Which country\'s constitution inspired the Parliamentary form of Government in India?',a:'United Kingdom (UK).'},
+{q:'Which country\'s constitution inspired the Rule of Law in India?',a:'United Kingdom (UK).'},
+{q:'Which country\'s constitution inspired Single Citizenship in India?',a:'United Kingdom (UK).'},
+{q:'Which country\'s constitution inspired the Cabinet System and Prerogative Writs?',a:'United Kingdom (UK).'},
+{q:'Which country\'s constitution inspired Federation with a Strong Centre in India?',a:'Canada.'},
+{q:'Which country\'s constitution inspired Residuary Powers vesting in the Centre?',a:'Canada.'},
+{q:'Which country\'s constitution inspired the appointment of State Governors by the Centre?',a:'Canada.'},
+{q:'Which country\'s constitution inspired the Advisory Jurisdiction of the Supreme Court?',a:'Canada.'},
+{q:'Which country\'s constitution inspired the Suspension of Fundamental Rights during Emergency?',a:'Weimar Constitution of Germany.'},
+{q:'Which country\'s constitution inspired the Fundamental Duties in India?',a:'Soviet Constitution (USSR).'},
+{q:'Which country\'s constitution inspired the ideal of Justice (social, economic, political) in the Preamble?',a:'Soviet Constitution (USSR).'},
+{q:'Which country\'s constitution inspired the Republic and ideals of Liberty, Equality, Fraternity in the Preamble?',a:'France.'},
+{q:'Which legislation inspired the Federal Scheme, Governor\'s Office, PSCs, and Emergency Provisions of the Indian Constitution?',a:'Government of India Act, 1935.'},
+]},
+/* ── 7. CONSTITUENT ASSEMBLY COMMITTEES ───────────────────────── */
+{t:'CONSTITUENT ASSEMBLY COMMITTEES',c:[
+{q:'Key facts about the Indian Constitution\'s drafting.',a:'B.N. Rau = Constitutional Adviser (initial draft 1947). H.V.R. Iyengar = Secretary to Constituent Assembly. S.N. Mukherjee = Chief Draftsman. Prem Behari Narain Raizada = Calligrapher (handwrote original). Artists from Shantiniketan (Nandalal Bose + Beohar Rammanohar Sinha) decorated it. Hindi version calligraphed by Vasant Krishan Vaidya.'},
+{q:'Who chaired the Drafting Committee of the Constituent Assembly?',a:'B.R. Ambedkar. (Rajendra Prasad was the President of the CA itself.)'},
+{q:'Who chaired the Union Constitution Committee?',a:'Jawaharlal Nehru.'},
+{q:'Who chaired the Union Powers Committee?',a:'Jawaharlal Nehru.'},
+{q:'Who chaired the Provincial Constitution Committee?',a:'Vallabhbhai Patel.'},
+{q:'Who chaired the Advisory Committee on Fundamental Rights, Minorities &amp; Tribal Areas?',a:'Vallabhbhai Patel.'},
+{q:'Who chaired the Sub-Committee on Fundamental Rights?',a:'J.B. Kripalani.'},
+{q:'Who chaired the Sub-Committee on Minorities?',a:'H.C. Mukherjee.'},
+{q:'Who chaired the Sub-Committee on Tribal &amp; Excluded Areas (excluding North-East)?',a:'A.V. Thakkar.'},
+{q:'Who chaired the Sub-Committee on North-East Frontier Tribal Areas &amp; Assam Excluded Areas?',a:'Gopinath Bardoloi.'},
+{q:'Who chaired the States Committee?',a:'Jawaharlal Nehru.'},
+{q:'Who chaired the Rules &amp; Procedure Committee?',a:'Rajendra Prasad.'},
+{q:'Who chaired the Steering Committee?',a:'Rajendra Prasad.'},
+{q:'Who chaired the Finance &amp; Staff Committee?',a:'Rajendra Prasad.'},
+{q:'Who chaired the Credentials Committee?',a:'Alladi Krishnaswami Ayyar.'},
+{q:'Who chaired the House Committee?',a:'B. Pattabhi Sitaramayya.'},
+{q:'Who chaired the Order of Business Committee?',a:'K.M. Munshi.'},
+{q:'Who chaired the Committee on the National Flag?',a:'Rajendra Prasad.'},
+{q:'Who chaired the Committee on Chief Commissioners\' Provinces?',a:'B. Pattabhi Sitaramayya.'},
+{q:'Who chaired the Expert Committee on Financial Provisions?',a:'Nalini Ranjan Sarkar.'},
+{q:'Who chaired the Special Committee for Article 370?',a:'N. Gopalaswami Ayyangar.'},
+{q:'Who chaired the Committee on Functions of the Constituent Assembly?',a:'G.V. Mavalankar.'},
+{q:'Who chaired the Language Committee of the CA?',a:'B.R. Ambedkar.'},
+{q:'Who chaired the Committee on Powers and Conditions of Service of the Speaker?',a:'G.V. Mavalankar.'},
+{q:'Who chaired the Committee on Conduct of Elections?',a:'Rajendra Prasad.'},
+]},
+/* ── 8. CONSTITUTIONAL PROVISIONS — CORE ARTICLES ─────────────── */
+{t:'CONSTITUTIONAL PROVISIONS — CORE ARTICLES',c:[
+{q:'Which High Courts have Ordinary Original Civil Jurisdiction?',a:'Delhi, Bombay, Calcutta, Madras, and Himachal Pradesh High Courts.'},
+{q:'What are the Governor\'s powers under Article 200?',a:'<span class="ai">OBLIGATORY to reserve: if bill endangers position of state High Court.</span><span class="ai">DISCRETIONARY to reserve: unconstitutional, opposed to DPSPs, against national interest, of grave national importance, deals with compulsory acquisition of property.</span>'},
+{q:'What power does Article 240 grant the President?',a:'The power to make regulations for the peace, progress, and good government of specific Union Territories.'},
+{q:'Which Union Territories are covered under Article 240?',a:'Andaman &amp; Nicobar, Lakshadweep, Dadra &amp; Nagar Haveli and Daman &amp; Diu, Puducherry (only if legislature is dissolved/suspended), and Ladakh (added in 2019).'},
+{q:'What is the legal force of Presidential regulations made under Article 240?',a:'They have the same force as Acts of Parliament and can even repeal or amend Parliamentary Acts in relation to those UTs.'},
+{q:'What is Article 240?',a:'President may make regulations for peace/progress/good government of: Andaman &amp; Nicobar, Lakshadweep, Dadra &amp; Nagar Haveli and Daman &amp; Diu, Puducherry (only when assembly is suspended/dissolved). Also applies to Ladakh under J&amp;K Reorganisation Act, 2019.'},
+{q:'What are the Union Territories where President can make regulations (Article 240)?',a:'Andaman &amp; Nicobar, Lakshadweep, Dadra &amp; Nagar Haveli and Daman &amp; Diu, Puducherry (only when legislature suspended/dissolved), and Ladakh.'},
+{q:'How does Article 13 define "law"?',a:'It provides an expansive definition including legislative enactments, Ordinances, rules, regulations, bylaws, notifications, and even customs or usages with legal force.'},
+{q:'According to Article 13, what happens if a "law" is inconsistent with Fundamental Rights?',a:'It can be invalidated (declared void).'},
+{q:'What is Article 13?',a:'Expansive definition of "law" — includes legislative enactments, Presidential/Governor ordinances, rules, regulations, bylaws, orders, notifications, AND customs/usages with legal force. All can be invalidated if inconsistent with Fundamental Rights.'},
+{q:'What rights are enforceable against BOTH state AND private parties?',a:'Core 4: Articles 15(2), 17, 23, 24. Additionally, per 2023 SC judgment (Kaushal Kishor v. State of UP): Articles 19 and 21 can also be enforced against private individuals/non-state actors.'},
+{q:'What is preventive detention under the Constitution?',a:'Both Parliament AND State Legislatures can make laws on preventive detention. Parliament has EXCLUSIVE power on preventive detention for defence, foreign affairs, security of India. BOTH can legislate on security of a state, public order, essential services.'},
+{q:'Under Article 249, what is required for Parliament to legislate on a State List subject?',a:'Rajya Sabha must pass a resolution by 2/3 majority of members present and voting.'},
+{q:'How long does a law made under Article 249 remain in force?',a:'Up to one year (extendable). It ceases to have effect six months after the resolution lapses.'},
+{q:'What does Article 249 allow?',a:'Parliament to legislate on State List subjects if Rajya Sabha passes a resolution by 2/3 majority declaring it necessary in national interest. Law remains in force for up to ONE year (extendable by fresh resolution).'},
+{q:'What is Article 249?',a:'Allows Parliament to legislate on State List if RS passes resolution by 2/3 majority. Law remains valid for 1 year, extendable by fresh resolution.'},
+{q:'Article 67(a) — Vice-President resignation procedure.',a:'VP resigns by writing to the PRESIDENT. Constitution does NOT say President must "accept" — effective the moment letter is submitted.'},
+{q:'Does the term "Union" in the Indian Constitution include Union Territories?',a:'No (it includes only States).'},
+{q:'What did the 42nd and 44th Amendments do to Lok Sabha tenure?',a:'42nd Amendment: extended from 5 to 6 years. 44th Amendment (1978): restored to 5 years.'},
+{q:'What is the 42nd Amendment\'s significance for State Assemblies?',a:'Also extended State Legislative Assembly tenures from 5 to 6 years (not just Lok Sabha).'},
+{q:'What are the Article 80(3) fields for Rajya Sabha nomination (12 seats)?',a:'Literature, Science, Art, and Social Service — only these four fields. Inspired by Irish Constitution.'},
+{q:'What is the Second Schedule of the Constitution?',a:'Deals with emoluments of: President, Governors, Speaker and Deputy Speaker of Lok Sabha, Chairman and Deputy Chairman of Rajya Sabha, Speakers and Deputy Speakers of State Assemblies, Chairmen and Deputy Chairmen of State Legislative Councils, Judges of SC, Judges of HCs, Comptroller and Auditor General of India.'},
+{q:'What is the 89th Constitutional Amendment Act (2003)?',a:'Combined NCSC/NCST was split into two: National Commission for Scheduled Castes (Article 338) and National Commission for Scheduled Tribes (Article 338-A).'},
+{q:'What is the 102nd Amendment Act?',a:'Granted Constitutional status to NCBC (National Commission for Backward Classes). Added Article 342A (President notifies SEBCs in consultation with Governor) and Article 366(26C) (defined SEBCs).'},
+{q:'What came into effect on November 26, 1949 (NOT January 26, 1950)?',a:'Articles 5–9 (Citizenship), Article 324 (Election Commission), Article 60 (President\'s oath), Articles 379, 380, 388, 391, 392 (Provisional Parliament/President), Articles 366, 367 (Definitions), Article 393 (Short title).'},
+{q:'What is Article 275 vs Article 282?',a:'<span class="ai">Art. 275: Mandatory grants from CFI to states for tribal welfare/Scheduled Areas — CHARGED on CFI. Based on Finance Commission.</span><span class="ai">Art. 282: Discretionary grants by Union or State for "any public purpose" — NOT charged (votable). No FC recommendation needed.</span>Trap: HC salaries are on State Consolidated Fund; only HC PENSIONS are charged on CFI.'},
+{q:'What is the Consolidated Fund of India — what is charged (non-votable)?',a:'President\'s emoluments, Presiding Officers (Speaker, Deputy Speaker LS, Chairman, Deputy Chairman RS), CAG and his entire office staff, SC and HC Judges (SC: salaries + pensions; HC: PENSIONS ONLY — salaries from State Fund), Debt charges, Legal judgments and arbitral awards.'},
+{q:'How are the value of MLA votes and MP votes calculated in Presidential elections?',a:'MLA vote value = (State population ÷ Total state MLAs) ÷ 1000. MP vote value = (Total value of all MLA votes ÷ Total elected MPs). All MPs have EQUAL vote value (~700). MLA value varies by state population (UP MLA: 208, Sikkim MLA: 7). Total value of all MP votes ≈ Total value of all MLA votes (principle of parity).'},
+{q:'What is Article 274?',a:'Bills that require President\'s prior recommendation: (1) Bill imposing/varying tax in which states are interested (2) Bill varying meaning of "agricultural income" for income tax purposes (3) Bill affecting principles on which money is distributable to states (4) Bill imposing surcharge on specified tax/duty for the Union'},
+{q:'What are the Panchayat exemptions under Article 243M?',a:'<span class="ai">Part IX does NOT apply to: Fifth Schedule areas, Sixth Schedule areas, Nagaland, Meghalaya, Mizoram, Hill areas of Manipur (Valley MUST have panchayats), Hill areas of Darjeeling district WB.</span><span class="ai">Extension to Scheduled/Tribal Areas: Parliament by simple majority (no amendment).</span><span class="ai">Extension to Nagaland/Meghalaya/Mizoram: State Legislature by special majority.</span>'},
+{q:'What is the Sixth Schedule (Article 244)?',a:'Autonomous District Councils (ADCs) for Assam, Meghalaya, Mizoram (three councils each), Tripura (one). Up to 30 members, 5-year terms. EXCEPTION: Bodoland Territorial Council (Assam) — more than 40 members.'},
+{q:'What are types of Whips?',a:'<span class="ai">One-line: Least strict; informs, allows abstention.</span><span class="ai">Two-line: Members must be present but can vote freely.</span><span class="ai">Three-line: Strongest — must be present AND vote as per party line (used for no-confidence motions, 2nd reading of a bill).</span>'},
+{q:'What are grounds on which President MUST give assent to ordinances (Article 239B — Puducherry)?',a:'Administrator of Puducherry may promulgate ordinances when legislature not in session, IF: immediate action is necessary + prior Presidential approval obtained. Cannot issue during dissolution/suspension of legislature.'},
+{q:'Things that can be amended by Special Majority + Ratification by States (GREED SA).',a:'GST Council, Representation of States in Parliament, Election of President and its manner, Extent of Executive Power of Union and States, Distribution of Legislative Powers (7th Schedule lists), Supreme Court and High Courts, Article 368 itself.'},
+{q:'Things amendable by Simple Majority.',a:'<span class="ai">(1) Maps: new states, boundary alterations, UTs, 5th &amp; 6th Schedules.</span><span class="ai">(2) Parliament\'s Office: MPs\' salaries, Rules of Procedure, Quorum.</span><span class="ai">(3) Elections: delimitation, citizenship, creation/abolition of State Legislative Councils (Article 169).</span><span class="ai">(4) Judiciary upgrades: adding SC judges or SC jurisdiction.</span><span class="ai">(5) 2nd Schedule: allowances/privileges of President, Governors, Judges.</span>'},
+{q:'What is unique about Cantonment Boards?',a:'Created AND administered by Central Government (Ministry of Defence) under Cantonments Act, 2006. Controlled by DGDE (Directorate General Defence Estates). Unlike other urban bodies (created and administered by State). Equal representation of elected and nominated/ex-officio members. IS mentioned in 7th Schedule but is NOT a Constitutional body like municipalities (Part IXA).'},
+]},
+/* ── 9. REVENUE, FINANCE & AMENDMENT PROCEDURE ────────────────── */
+{t:'REVENUE, FINANCE & AMENDMENT PROCEDURE',c:[
+{q:'Under Article 268, who levies, collects, and appropriates the taxes (e.g., stamp duties)?',a:'Centre Levies → States Collect and Appropriate.'},
+{q:'Under Article 269 (Inter-state trade), who collects the tax and who keeps the money?',a:'Centre Levies and Collects → States Appropriate fully.'},
+{q:'How is IGST (Article 269A) apportioned between the Union and States?',a:'Based on the GST Council formula.'},
+{q:'Which Article covers the general sharable pool (Income Tax, Corp Tax) divided via the Finance Commission formula?',a:'Article 270.'},
+{q:'Does the Centre share Surcharges and Cesses (Article 271) with the States?',a:'No; the Centre levies, collects, and retains 100%.'},
+{q:'Are Customs Duties part of the Article 270 sharable pool?',a:'No (the Centre keeps them entirely).'},
+{q:'Name three taxes that are exclusive to States.',a:'(Any three) Land revenue, agricultural income tax, property tax, alcohol excise, betting/gambling.'},
+{q:'What is the difference between the Finance Commission and the GST Council regarding revenue distribution?',a:'Art. 270 proceeds are divided by the FC; IGST (Art. 269A) is divided by the GST Council.'},
+{q:'According to the 1951 Act, what is the broad qualification required for the Chairperson of the Finance Commission?',a:'Must have "experience in public affairs" (meaning individuals from the Executive, Legislative, or Judiciary are all eligible).'},
+{q:'Which Chief Justice of the Madras High Court famously served as Chairman of the 4th Finance Commission?',a:'P.V. Rajamannar.'},
+{q:'Financial Distribution between Union and States — the L-C-A matrix.',a:'<span class="ai">Art. 268: Centre LEVIES, States COLLECT and APPROPRIATE (stamp duties on bills, cheques, etc.)</span><span class="ai">Art. 269: Centre LEVIES and COLLECTS, States APPROPRIATE (fully assigned — inter-state sale of goods)</span><span class="ai">Art. 269A: Centre LEVIES and COLLECTS, Apportioned via GST Council formula (IGST)</span><span class="ai">Art. 270: Centre LEVIES and COLLECTS, Divided via Finance Commission formula (Income Tax, Corporation Tax, CGST)</span><span class="ai">Art. 271: Centre LEVIES, COLLECTS, and RETAINS 100% (Surcharges and cesses — NEVER shared)</span><span class="ai">Customs duties: Centre keeps (NOT part of Art. 270 pool)</span><span class="ai">State taxes: Land revenue, agricultural income tax, property tax, alcohol excise, betting/gambling, entertainment, vehicle taxes</span>'},
+]},
+/* ── 10. FEDERALISM, LOCAL BODIES & LANGUAGE ───────────────────── */
+{t:'FEDERALISM, LOCAL BODIES & LANGUAGE',c:[
+{q:'In what year was the Inter-State Council first established, and on whose recommendation?',a:'Established in 1990 on the recommendation of the Sarkaria Commission.'},
+{q:'Who chairs the Inter-State Council?',a:'The Prime Minister.'},
+{q:'What is the Inter-State Council?',a:'First established 1990 (after Sarkaria Commission). Chairman: Prime Minister. Members: Chief Ministers of all states and UTs with legislatures, Administrators of UTs without legislatures, 9 Union Ministers + 13 Union Ministers as permanent invitees.'},
+{q:'What are Zonal Councils?',a:'5 zones created by States Reorganisation Act, 1956. Union Home Minister is common chairman. Chief Ministers rotate as Vice-Chairman annually. NE states NOT included — covered by NEC (North Eastern Council Act, 1971, includes Sikkim from 2002 — total 8 states). NEC Chairman: Union Home Minister (ex-officio). NEC Vice-Chairman: Minister DoNER (ex-officio).'},
+{q:'What are the five official languages of Jammu &amp; Kashmir (under the 2020 Official Languages Bill)?',a:'Dogri, Hindi, Urdu, Kashmiri, and English.'},
+{q:'Name the four currently functional Inter-State Water Dispute Tribunals.',a:'Krishna-II, Mahanadi, Mahadayi, and Ravi &amp; Beas.'},
+{q:'Compare Panchayati Raj Committees.',a:'<span class="ai">Balwant Rai Mehta (1957): 3-tier system. Direct elections ONLY at village level; indirect at block &amp; district. District Collector as key link.</span><span class="ai">Ashok Mehta (1978): 2-tier (Zilla Parishad + Mandal Panchayat). Constitutional status. Political parties participation. Social justice focus.</span><span class="ai">G.V.K. Rao: Panchayats as principal authority for planning and development.</span>'},
+{q:'Language Reorganization Committees in order.',a:'<span class="ai">(1) Dhar Commission: Recommended against linguistic basis (administrative convenience first).</span><span class="ai">(2) JVP Committee (Nehru, Patel, Pattabi Sitaramayya): April 1949, rejected language as basis.</span><span class="ai">(3) Fazl Ali Commission (1953): Also included K.M. Panikkar and H.N. Kunzru — accepted language as basis, identified 4 factors including security, linguistic homogeneity, economic/administrative considerations, welfare.</span>'},
+{q:'8th Schedule languages — addition history.',a:'<span class="ai">Original (1950): 14 languages including Assamese, Bengali, Gujarati, Hindi, Kannada, Kashmiri, Malayalam, Marathi, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu</span><span class="ai">21st Amendment (1967): Added Sindhi</span><span class="ai">71st Amendment (1992): Added Konkani, Manipuri, Nepali (KMN)</span><span class="ai">92nd Amendment (2003): Added Bodo, Dogri, Maithili, Santhali (BDMS)</span>Currently 22 languages in 8th Schedule'},
+{q:'Classical Languages of India — year of recognition.',a:'Tamil (2004), Sanskrit (2005), Kannada (2008), Telugu (2008), Malayalam (2013), Odia (2014), Marathi (2024), Pali (2024), Prakrit (2024), Assamese (2024), Bengali (2024). Total: 11 Classical Languages.'},
+]},
+/* ── 11. CONSTITUTIONAL & STATUTORY BODIES ─────────────────────── */
+{t:'CONSTITUTIONAL & STATUTORY BODIES',c:[
+{q:'Is the National Statistical Commission (NSC) a statutory body?',a:'No (it was constituted by an executive resolution, not an Act of Parliament).'},
+{q:'Who conducts the Economic Census in India?',a:'The NSO under MoSPI (NOT the NSC).'},
+{q:'What is the primary role of the National Statistical Commission (NSC)?',a:'Advisory oversight of statistical standards and methodologies.'},
+{q:'What is the National Statistical Commission?',a:'NOT a statutory body — constituted by executive resolution. Headed by a part-time Chairperson (eminent statistician/economist). Economic Census is conducted by NSO under MoSPI (NOT by NSC).'},
+{q:'Can State laws be placed in the 9th Schedule, or only Central laws?',a:'Both Central and State laws can be placed in the 9th Schedule.'},
+{q:'What specific legal protection does the 9th Schedule offer to the laws placed within it?',a:'It protects them from judicial review under fundamental rights challenges.'},
+{q:'Is the Delimitation Commission a Constitutional body or a Statutory body?',a:'It is a STATUTORY body.'},
+{q:'Which constitutional Article relates to demographic readjustment after each census (but does not itself constitute the Delimitation Commission)?',a:'Article 82.'},
+{q:'What is the Delimitation Commission?',a:'STATUTORY body (NOT constitutional). Chairperson: Retired SC judge. Ex-officio: Chief Election Commissioner + State Election Commissioner. Associate Members: 10 (5 MPs + 5 MLAs) — no right to vote, signatures not required. Courts barred from interfering in validity of delimitation laws (though recently SC held constitutional courts can review if manifestly arbitrary).'},
+{q:'What is the Leader of Opposition (LoO)?',a:'First recognized 1969. Statutory post (1977 Salary and Allowances Act). Rank equivalent to Cabinet Minister (Rank 7 in Table of Precedence). 10% recognition rule (55 seats in LS, 25 in RS). LoO is mandatory on selection committees for: CBI Director, CVC, CIC, Lokpal, NHRC Chairperson, Election Commissioners.'},
+{q:'What are All India Services (AIS) disciplinary powers?',a:'<span class="ai">Under Article 311(1): Only President can dismiss AIS officers (since only President appoints them).</span><span class="ai">State Government CAN: Suspend (interim), impose minor penalties (censure, withholding promotion/increments), initiate major inquiries.</span><span class="ai">ONLY Central Government CAN: Compulsory retirement, Removal from service, Dismissal from service.</span>Governed by AIS (Discipline and Appeal) Rules, 1969.'},
+{q:'What is the DGMS?',a:'Directorate General of Mines Safety — under Ministry of LABOUR AND EMPLOYMENT (NOT Ministry of Mines). HQ: Dhanbad, Jharkhand. Indian Bureau of Mines (IBM) manages National Mineral Information Repository.'},
+{q:'What are Attached vs. Subordinate Offices?',a:'<span class="ai">Attached Office = Expert Consultant — provides technical advice and executive direction. Sits just below Ministry. Repository of technical information.</span><span class="ai">Subordinate Office = Field Agent — on-the-ground execution; usually located in states/districts.</span>'},
+]},
+/* ── 12. RECENT LEGISLATION & MISCELLANEOUS POLITY ─────────────── */
+{t:'RECENT LEGISLATION & MISCELLANEOUS POLITY',c:[
+{q:'Is the term "FIR" (First Information Report) defined in the IPC or CrPC?',a:'No, the term is not defined in any law; it is governed by Section 154 of the CrPC.'},
+{q:'What are the three essential elements of an FIR?',a:'(1) Must relate to a cognizable offence, (2) given to the head of a police station, (3) written down and signed by the informant.'},
+{q:'What is an FIR?',a:'Term NOT defined in IPC, CrPC, or any law. Governed by Section 154 CrPC. Three elements: (1) info must relate to cognizable offence; (2) given in writing or orally to head of police station; (3) written down and signed by informant, key points recorded in daily diary.'},
+{q:'What was the broad theme of the 76th Republic Day Parade (Jan 26, 2025)?',a:'"Swarnim Bharat: Virasat Aur Vikas."'},
+{q:'How many tableaux were featured in the 76th Republic Day Parade?',a:'16 States/UTs and 10 Ministries/Departments.'},
+{q:'What is a "Special Mention" in parliamentary proceedings?',a:'A matter that cannot be raised under standard rules (like question hour or adjournment motions), raised specifically in the Rajya Sabha.'},
+{q:'What is the exact Lok Sabha procedural equivalent of a "Special Mention"?',a:'Rule 377.'},
+{q:'The Ministry of Labour classifies Unorganized Labour into which four broad categories?',a:'By Occupation, By Nature of Employment, Specially Distressed, and Service Category.'},
+{q:'Midwives, domestic workers, and barbers fall under which Ministry of Labour unorganized category?',a:'Service Category.'},
+{q:'Toddy tappers, scavengers, and head load carriers fall under which Ministry of Labour unorganized category?',a:'Specially Distressed.'},
+{q:'Bonded labourers, migrant workers, and casual labourers fall under which Ministry of Labour unorganized category?',a:'By Nature of Employment.'},
+{q:'Small/marginal farmers, fishermen, and construction workers fall under which Ministry of Labour unorganized category?',a:'By Occupation.'},
+{q:'Where is the Head Office of the National Turmeric Board located?',a:'Nizamabad, Telangana.'},
+{q:'Under which Ministry does the National Turmeric Board operate?',a:'Ministry of Commerce and Industry.'},
+{q:'Where is the Head Office of the National Turmeric Board located?',a:'Nizamabad, Telangana.'},
+{q:'The National Turmeric Board operates under which Central Ministry?',a:'Ministry of Commerce and Industry.'},
+{q:'The Telecommunication Act of 2023 replaced which two historic colonial-era acts?',a:'The Telegraph Act (1885) and the Wireless Telegraphy Act (1933).'},
+{q:'Under the Telecommunication Act 2023, what authorization is required for service providers?',a:'Prior Central Government authorization.'},
+{q:'Under the Telecommunication Act 2023, spectrum is primarily allocated via auction. What are the key exceptions that receive administrative allocation?',a:'Defence, disaster management, satellite services, BSNL/MTNL, and public broadcasting.'},
+{q:'Under the Telecommunication Act 2023, on what three specific grounds can the Central Government intercept, monitor, or block messages?',a:'National security, prevention of offences, and public order.'},
+{q:'What is the BNS (Bharatiya Nyaya Sanhita) — key provisions?',a:'Abolishes sedition — replaced with provisions criminalizing acts threatening sovereignty/unity/integrity of India. Section 103: Mob lynching offence — life imprisonment or death penalty if based on caste, language, or political affiliation.'},
+{q:'What is the Indian Ports Act, 2025?',a:'Replaces 1908 legislation. Establishes Maritime State Development Council (MSDC) for Centre-State coordination. State Dispute Resolution Committee (SDRC) for non-major port disputes. Mandates MARPOL compliance. Empowers State Maritime Boards for non-major ports. Major ports remain under Central Government (Major Port Authorities Act, 2021).'},
+{q:'What is the Model Prisons Act, 2023?',a:'Replaces Prisons Act of 1894. Provisions for rehabilitation, parole, furlough, remission, vocational training, digital prison management.'},
+{q:'Justice Mulla Committee (1980–83)?',a:'Recommended improving prison conditions, humanizing prisons, staff training, prisoners\' dignity.'},
+{q:'Bureau of Port Security — key facts.',a:'Established as statutory body under Merchant Shipping Act, 2025 (NOT Indian Ports Act, 2025). Functions under Ministry of Ports, Shipping and Waterways (NOT MHA). Mandate includes cybersecurity threats.'},
+]},
+];
+
+/* ── STATE ── */
+const S={ti:0,qi:0,flipped:false,mode:'all',res:{},q:[]};
+function key(ti,ci){return ti+'-'+ci}
+function getR(ti,ci){return S.res[key(ti,ci)]}
+function setR(ti,ci,r){S.res[key(ti,ci)]=r}
+function cur(){return S.q[S.qi]}
+function card(){const c=cur();return c?T[c.ti].c[c.ci]:null}
+
+function buildQ(){
+  S.q=[];
+  const tis=(S.ti===-1)?T.map((_,i)=>i):[S.ti];
+  tis.forEach(ti=>T[ti].c.forEach((_,ci)=>{
+    if(S.mode==='all'||getR(ti,ci)==='incorrect')S.q.push({ti,ci});
+  }));
+  S.qi=0;
+}
+
+function topicStats(ti){
+  let cor=0;
+  T[ti].c.forEach((_,ci)=>{if(getR(ti,ci)==='correct')cor++;});
+  return{cor,tot:T[ti].c.length};
+}
+
+function globalStats(){
+  let tot=0,cor=0,inc=0;
+  T.forEach((tp,ti)=>tp.c.forEach((_,ci)=>{
+    tot++;const r=getR(ti,ci);
+    if(r==='correct')cor++;else if(r==='incorrect')inc++;
+  }));
+  return{tot,cor,inc};
+}
+
+function renderSB(){
+  const sb=document.getElementById('sb');
+  const gs=globalStats();
+  let h='<div class="sb-hd">Topics</div>';
+  h+=`<button class="tb${S.ti===-1?' act':''}" onclick="selT(-1)">All Topics<span class="tp">${gs.cor}/${gs.tot}</span></button>`;
+  T.forEach((tp,i)=>{
+    const st=topicStats(i);
+    const done=st.cor===st.tot&&st.tot>0;
+    h+=`<button class="tb${S.ti===i?' act':''}${done?' done':''}" onclick="selT(${i})">${tp.t}<span class="tp${done?' dp':''}">${st.cor}/${st.tot}</span></button>`;
+  });
+  sb.innerHTML=h;
+}
+
+function renderCard(){
+  const cd=card();
+  const tot=S.q.length;
+  document.getElementById('cpos').textContent=tot?(S.qi+1)+' / '+tot:'0 / 0';
+  document.getElementById('pfill').style.width=tot?((S.qi+1)/tot*100)+'%':'0%';
+  const ci=document.getElementById('ci');
+  ci.classList.remove('fl');S.flipped=false;
+  document.getElementById('na-p').disabled=S.qi===0;
+  document.getElementById('na-n').disabled=S.qi>=tot-1;
+  if(!cd){document.getElementById('fq').textContent=S.mode==='incorrect'?'🎉 No incorrect cards! All done.':'No cards available.';document.getElementById('fa').innerHTML='';document.getElementById('fbadge').style.display='none';return;}
+  document.getElementById('fq').textContent=cd.q;
+  document.getElementById('fa').innerHTML=cd.a;
+  const c=cur();const r=getR(c.ti,c.ci);
+  const fb=document.getElementById('fbadge');
+  if(r==='correct'){fb.style.display='flex';fb.className='fbadge c';fb.textContent='✓';}
+  else if(r==='incorrect'){fb.style.display='flex';fb.className='fbadge i';fb.textContent='✗';}
+  else fb.style.display='none';
+  setTimeout(()=>{
+    const ff=document.getElementById('cf-front');
+    const bk=document.getElementById('cf-back');
+    const h=Math.max(ff.scrollHeight,bk.scrollHeight,380);
+    ci.style.minHeight=h+'px';ff.style.minHeight=h+'px';bk.style.minHeight=h+'px';
+  },20);
+  updateGS();
+}
+
+function updateGS(){
+  const gs=globalStats();
+  document.getElementById('gs-t').textContent=gs.tot;
+  document.getElementById('gs-c').textContent=gs.cor;
+  document.getElementById('gs-i').textContent=gs.inc;
+}
+
+function flip(){if(!S.q.length)return;S.flipped=!S.flipped;document.getElementById('ci').classList.toggle('fl',S.flipped);}
+function handleClick(e){if(e.target.tagName==='BUTTON')return;if(!S.flipped)flip();}
+function mark(r){
+  const c=cur();if(!c)return;
+  setR(c.ti,c.ci,r);renderSB();
+  setTimeout(()=>{
+    if(S.mode==='incorrect'){const oi=S.qi;buildQ();S.qi=Math.min(oi,Math.max(0,S.q.length-1));}
+    else if(S.qi<S.q.length-1)S.qi++;
+    renderCard();
+  },280);
+}
+function go(d){S.qi=Math.max(0,Math.min(S.q.length-1,S.qi+d));renderCard();}
+function selT(ti){S.ti=ti;buildQ();renderSB();renderCard();}
+function setMode(m){
+  S.mode=m;
+  document.getElementById('mb-all').classList.toggle('act',m==='all');
+  document.getElementById('mb-inc').classList.toggle('act',m==='incorrect');
+  buildQ();renderCard();
+}
+function resetAll(){if(!confirm('Reset all results?'))return;S.res={};buildQ();renderSB();renderCard();}
+document.addEventListener('keydown',e=>{
+  if(['BUTTON','INPUT'].includes(document.activeElement.tagName))return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}
+  else if(e.key==='ArrowRight'||e.key.toLowerCase()==='l')go(1);
+  else if(e.key==='ArrowLeft'||e.key.toLowerCase()==='h')go(-1);
+  else if(e.key.toLowerCase()==='c'&&S.flipped)mark('correct');
+  else if(e.key.toLowerCase()==='x'&&S.flipped)mark('incorrect');
+});
+function init(){S.ti=0;buildQ();renderSB();renderCard();}
+init();
+</script>
+</body>
+</html>
